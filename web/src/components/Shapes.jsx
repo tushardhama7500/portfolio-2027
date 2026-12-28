@@ -20,29 +20,7 @@ export function Badge({ children, color = 'var(--c4)', ink = 'var(--ink-on-brigh
   );
 }
 
-const RINGS = [
-  [47, 1.6, 12, 'var(--c1)'],
-  [41.5, 1.5, 14, 'var(--c2)'],
-  [36, 1.4, 12, 'var(--c3)'],
-  [30.5, 1.4, 14, 'var(--c4)'],
-  [25, 1.3, 11, 'var(--c5)'],
-  [19.5, 1.2, 12, 'var(--c1)'],
-  [14, 1.4, 9, 'var(--c2)'],
-  [9, 0.9, 11, 'var(--c3)'],
-];
-
-export function Rings({ progress }) {
-  return (
-    <svg className="rings" viewBox="0 0 100 100" aria-hidden="true" style={{ '--p': progress / 100 }}>
-      {RINGS.map(([r, depth, lobes, fill], i) => (
-        <path key={r} d={wavy(r, depth, lobes)} fill={fill} stroke="var(--ink-on-bright)" strokeWidth="1.1"
-          style={{ animationDuration: `${50 - i * 4}s`, animationDirection: i % 2 ? 'reverse' : 'normal' }} />
-      ))}
-    </svg>
-  );
-}
-
-// Generated artwork, different for every project.
+// Generated wavy artwork.
 export function Art({ seed }) {
   const color = (n) => `var(--c${((seed + n) % 5) + 1})`;
   return (

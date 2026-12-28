@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { profile } from '../content.js';
 import { LEVELS, useGame } from '../game.jsx';
 import AnimatedName from './AnimatedName.jsx';
-import { Badge, Rings } from './Shapes.jsx';
+import Particles from './Particles.jsx';
+import { Badge } from './Shapes.jsx';
+import Words from './Words.jsx';
 
 export default function Hero() {
   const { done, level, revealed, earn } = useGame();
@@ -21,10 +23,10 @@ export default function Hero() {
 
   return (
     <div id="top" className="hero">
-      <Rings progress={progress} />
+      <Particles src="/me.webp" label={`Portrait of ${profile.name} drawn in dots`} progress={progress} />
       <p className="pill-dark">{profile.role} · Python · Go · AI evaluation</p>
       <AnimatedName name={profile.name} />
-      <p className="hero__intro">{profile.intro} This portfolio is a game: every interaction earns XP and unlocks the next level.</p>
+      <Words className="hero__intro" text={`${profile.intro} This portfolio is a game: every interaction earns XP and unlocks the next level.`} />
 
       <div className={started ? 'slider is-done' : 'slider'} style={{ '--p': progress / 100 }}>
         <span className="slider__text">{started ? 'Game on ✓' : 'Slide to start →'}</span>

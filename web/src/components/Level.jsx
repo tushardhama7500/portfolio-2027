@@ -1,6 +1,7 @@
 import { LEVELS, QUESTS, useGame } from '../game.jsx';
 import { Badge } from './Shapes.jsx';
 import Title from './Title.jsx';
+import Words from './Words.jsx';
 
 export const COLORS = ['var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
 
@@ -21,7 +22,7 @@ export default function Level({ number, kicker, note, onQuests, children }) {
           </p>
           <Title id={`${info.id}-title`} text={info.title} />
         </div>
-        <p className="level__note">{note}</p>
+        <Words className="level__note" text={note} />
       </div>
 
       <div className={locked ? 'level__body is-locked' : 'level__body'}>
