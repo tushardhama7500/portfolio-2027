@@ -1,0 +1,24 @@
+{
+  "name": "tushar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "vendor": "uv run --no-project scripts/vendor.py",
+    "preview": "npm run build && npm run vendor && wrangler dev",
+    "deploy": "npm run build && npm run vendor && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}
